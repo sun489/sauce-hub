@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sauce Hub</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+    <link rel="stylesheet" href="Labs/NSFW - Sauce/css/style.css">
+</head>
+<body>
+
+    <div class="control-panel">
+        <h1 class="header-title">Sauce Hub</h1>
+        <div class="btn-group">
+            <button class="btn btn-add" onclick="openModal()">➕ เพิ่มผลงาน</button>
+            <button class="btn btn-edit" id="editToggleBtn" onclick="toggleEditMode()">✏️ แก้ไข</button>
+            <button class="btn btn-delete" id="deleteToggleBtn" onclick="toggleDeleteMode()">❌ ลบ</button>
+            <button class="btn btn-layout" id="gridSizeBtn" onclick="toggleGridSize()">📱 ย่อขนาดการ์ด</button>
+            <button class="btn btn-mode" onclick="toggleViewStyle()">สลับมุมมอง</button></div>
+        </div>
+    </div>
+
+    <div id="viewGrid" class="view-section active">
+        <div class="grid-container" id="gridWrapper"></div>
+    </div>
+
+    <div id="view3D" class="view-section">
+        <div class="swiper mySwiper">
+            <div class="swiper-wrapper" id="swiperWrapper"></div>
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-button-next"></div>
+        </div>
+    </div>
+
+    <div class="modal" id="artModal">
+        <div class="modal-content">
+            <h2 id="modalTitle">เพิ่มผลงานใหม่</h2>
+            <input type="hidden" id="editIndex">
+            
+            <div class="form-group">
+                <label>ชื่อศิลปิน / อาจารย์</label>
+                <input type="text" id="artistName" placeholder="เช่น haze911">
+            </div>
+            
+            <div class="form-group">
+                <label>ลิงก์เปิดวาร์ป (Destination Link)</label>
+                <input type="text" id="warpUrl" placeholder="https://...">
+            </div>
+            
+            <div class="form-group">
+                <label>ลิงก์รูปภาพปก (Image URL)</label>
+                <input type="text" id="imageUrl" placeholder="https://..." onchange="updateCropPreview()">
+            </div>
+            
+            <div class="form-group">
+                <label>เลือกส่วนการครอปรูปปก (เลื่อนเพื่อปรับระยะแนวตั้ง)</label>
+                <div class="crop-slider-container" style="display: flex; align-items: center; gap: 15px; margin-top: 10px;">
+                    <input type="range" id="cropRange" min="0" max="100" value="0" style="flex-grow: 1;" oninput="setCropRange(this.value)">
+                    <span id="cropValue" style="min-width: 40px; text-align: right; font-size: 0.9em; color: var(--primary-pink);">0%</span>
+                </div>
+                <div class="crop-preview-box">
+                    <img id="cropPreview" src="https://placehold.co/400x300/141414/ff66b2?text=R18 Preview" alt="Preview">
+                </div>
+            </div>
+            
+            <div class="modal-actions">
+                <button class="btn" onclick="closeModal()">ยกเลิก</button>
+                <button class="btn btn-add" id="saveBtn" onclick="saveArtwork()">บันทึกผลงาน</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.2/Sortable.min.js"></script>
+
+    <script src="Labs/NSFW - Sauce/js/data.js"></script>
+    <script src="Labs/NSFW - Sauce/js/main.js"></script>
+</body>
+</html>
